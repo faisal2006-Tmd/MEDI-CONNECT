@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html# -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>MEDI-CONNECT — Community Health Dashboard</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com/">
+	<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+	<link href="./MEDI-CONNECT — Community Health Dashboard2_files/css2" rel="stylesheet">
+	<link rel="stylesheet" href="./MEDI-CONNECT — Community Health Dashboard2_files/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+	<link href="./MEDI-CONNECT — Community Health Dashboard2_files/aos.css" rel="stylesheet">
+	<link rel="stylesheet" href="./MEDI-CONNECT — Community Health Dashboard2_files/styles.css">
+</head>
+<body>
+	<header class="topbar">
+		<div class="brand">
+			<div class="logo">
+				<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M24 4C24 4 20 8 20 12C20 16 22 18 24 20C26 18 28 16 28 12C28 8 24 4 24 4Z" fill="#0f4c75" stroke="#0f4c75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+					<path d="M24 28C24 28 20 32 20 36C20 40 22 42 24 44C26 42 28 40 28 36C28 32 24 28 24 28Z" fill="#0f4c75" stroke="#0f4c75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+					<path d="M4 24C4 24 8 20 12 20C16 20 18 22 20 24C18 26 16 28 12 28C8 28 4 24 4 24Z" fill="#0f4c75" stroke="#0f4c75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+					<path d="M44 24C44 24 40 20 36 20C32 20 30 22 28 24C30 26 32 28 36 28C40 28 44 24 44 24Z" fill="#0f4c75" stroke="#0f4c75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+					<circle cx="18" cy="18" r="3" fill="#14bef0"></circle>
+					<circle cx="30" cy="30" r="3" fill="#14bef0"></circle>
+				</svg>
+			</div>
+			<div>
+				<div class="title">MEDI-CONNECT</div>
+				
+			</div>
+		</div>
+		
+		<nav class="navbar">
+			<div class="nav-item dropdown">
+				<button class="nav-link">📊 Dashboard</button>
+				<div class="dropdown-content">
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#overview">Overview</a>
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#analytics">Analytics</a>
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#reports">Reports</a>
+				</div>
+			</div>
+			<div class="nav-item dropdown">
+				<button class="nav-link">🏥 Health</button>
+				<div class="dropdown-content">
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#cases">Active Cases</a>
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#vaccination">Vaccination</a>
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#alerts">Health Alerts</a>
+				</div>
+			</div>
+			<div class="nav-item dropdown">
+				<button class="nav-link">📍 Regions</button>
+				<div class="dropdown-content">
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#north">Naba North</a>
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#south">Naba South</a>
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#east">Naba East</a>
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#west">Naba West</a>
+				</div>
+			</div>
+			<div class="nav-item dropdown">
+				<button class="nav-link">⚙️ Settings</button>
+				<div class="dropdown-content">
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#profile">Profile</a>
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#notifications">Notifications</a>
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#export">Export Data</a>
+				</div>
+			</div>
+		</nav>
+		
+		<div class="actions">
+			<select id="regionSelect" class="input">
+				<option value="all">All Regions</option>
+			</select>
+			<input id="dateFrom" type="date" class="input">
+			<input id="dateTo" type="date" class="input">
+			<button id="applyFilters" class="button primary">Apply</button>
+			<button id="resetFilters" class="button">Reset</button>
+			<button id="toggleTheme" class="icon-btn" title="Toggle theme">🌓</button>
+			<button id="fullscreenBtn" class="icon-btn" title="Fullscreen">⛶</button>
+		</div>
+	</header>
+
+	<!-- Welcome Popup Modal -->
+	<div id="welcomeModal" class="modal">
+		<div class="modal-content">
+		<div class="modal-header">
+			<h2>🏥 Welcome to MEDI-CONNECT</h2>
+			<span class="close">×</span>
+		</div>
+		<div class="modal-body">
+			<p>🎯 <strong>Smart India Hackathon 2024</strong></p>
+			<p>Revolutionizing community healthcare through technology</p>
+				<div class="features">
+					<div class="feature">📊 Real-time Health Analytics</div>
+					<div class="feature">📍 Geospatial Disease Tracking</div>
+					<div class="feature">🚨 Smart Alert System</div>
+					<div class="feature">📱 Mobile-First Design</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button id="startDashboard" class="button primary">Get Started</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Practo-style Hero Section -->
+	<section class="hero-section">
+		<div class="hero-content">
+			<h1 class="hero-title">
+				<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-logo">
+					<path d="M24 4C24 4 20 8 20 12C20 16 22 18 24 20C26 18 28 16 28 12C28 8 24 4 24 4Z" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+					<path d="M24 28C24 28 20 32 20 36C20 40 22 42 24 44C26 42 28 40 28 36C28 32 24 28 24 28Z" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+					<path d="M4 24C4 24 8 20 12 20C16 20 18 22 20 24C18 26 16 28 12 28C8 28 4 24 4 24Z" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+					<path d="M44 24C44 24 40 20 36 20C32 20 30 22 28 24C30 26 32 28 36 28C40 28 44 24 44 24Z" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+					<circle cx="18" cy="18" r="3" fill="#14bef0"></circle>
+					<circle cx="30" cy="30" r="3" fill="#14bef0"></circle>
+				</svg>
+				MEDI-CONNECT
+			</h1>
+			<p class="hero-subtitle">Your Gateway to Community Health Management</p>
+			<div class="search-container">
+				<div class="search-box">
+					<div class="search-field">
+						<span class="search-icon">📍</span>
+						<select class="search-input" id="heroRegionSelect">
+							<option value="all">All Regions</option>
+						</select>
+					</div>
+					<div class="search-field">
+						<span class="search-icon">🔍</span>
+						<input type="text" class="search-input" placeholder="Search health data, alerts, trends...">
+					</div>
+					<button class="search-btn">Search</button>
+				</div>
+				<div class="popular-searches">
+					<span>Popular searches:</span>
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#" class="search-tag">Active Cases</a>
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#" class="search-tag">Vaccination</a>
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#" class="search-tag">Health Alerts</a>
+					<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#" class="search-tag">Disease Trends</a>
+				</div>
+			</div>
+		</div>
+		<div class="hero-illustration">
+			<div class="health-icons">
+				<div class="icon-group">🏥</div>
+				<div class="icon-group">💊</div>
+				<div class="icon-group">📊</div>
+				<div class="icon-group">🚨</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- TeleHealth Services Section -->
+	<section class="telehealth-services-section">
+		<div class="container">
+			<div class="telehealth-content">
+				<!-- Left Side - Visual Representation -->
+				<div class="telehealth-visual">
+					<div class="devices-showcase">
+						<div class="laptop-device">
+							<div class="laptop-screen">
+								<div class="video-call-interface">
+									<div class="doctor-video">
+										<div class="doctor-avatar-large">👨‍⚕️</div>
+										<div class="call-status">Dr. Rajesh Kumar - Online</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="phone-device">
+							<div class="phone-screen">
+								<div class="call-interface">
+									<div class="call-header">MEDI-CONNECT</div>
+									<div class="call-options">
+										<div class="call-btn">🔇</div>
+										<div class="call-btn">🔢</div>
+										<div class="call-btn">🔊</div>
+										<div class="call-btn">➕</div>
+										<div class="call-btn">⏸️</div>
+										<div class="call-btn">📹</div>
+										<div class="call-btn end-call">📞</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="tablet-device">
+							<div class="tablet-screen">
+								<div class="video-call-interface">
+									<div class="doctor-video">
+										<div class="doctor-avatar-large">👩‍⚕️</div>
+										<div class="call-status">Dr. Priya Sharma - Online</div>
+									</div>
+									<div class="patient-thumbnail">
+										<div class="patient-avatar">👤</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="telehealth-cta">
+						<h3>Want to know more about our TeleHealth Services?</h3>
+						<button class="know-more-btn">
+							Know More <span class="arrow">→</span>
+						</button>
+					</div>
+				</div>
+
+				<!-- Right Side - Service Grid -->
+				<div class="telehealth-services">
+					<h2 class="services-title">Our TeleHealth Services</h2>
+					<div class="services-grid">
+						<div class="service-card">
+							<div class="service-icon">🏥</div>
+							<h3>Tele-Clinics</h3>
+							<p>Virtual clinic consultations</p>
+						</div>
+						<div class="service-card">
+							<div class="service-icon">📷</div>
+							<h3>Tele Radiology</h3>
+							<p>Remote X-ray analysis</p>
+						</div>
+						<div class="service-card">
+							<div class="service-icon">❤️</div>
+							<h3>Tele Cardiology</h3>
+							<p>Heart health monitoring</p>
+						</div>
+						<div class="service-card">
+							<div class="service-icon">🚨</div>
+							<h3>Tele Emergency</h3>
+							<p>24/7 emergency support</p>
+						</div>
+						<div class="service-card">
+							<div class="service-icon">📋</div>
+							<h3>Condition Management</h3>
+							<p>Health record management</p>
+						</div>
+						<div class="service-card">
+							<div class="service-icon">📞</div>
+							<h3>Doc-On-Call</h3>
+							<p>Instant doctor consultation</p>
+						</div>
+						<div class="service-card">
+							<div class="service-icon">🩺</div>
+							<h3>Chronic Disease Management</h3>
+							<p>Long-term health tracking</p>
+						</div>
+						<div class="service-card">
+							<div class="service-icon">🤱</div>
+							<h3>Healthy Motherhood</h3>
+							<p>Prenatal &amp; postnatal care</p>
+						</div>
+						<div class="service-card more-services">
+							<div class="service-icon">⋯</div>
+							<h3>More</h3>
+							<p>Additional services</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Telemedicine Consultation Section -->
+	<section class="consultation-section">
+		<div class="container">
+			<div class="consultation-content">
+				<!-- Video Consultation Interface -->
+				<div class="video-interface">
+					<div class="video-container">
+						<video class="consultation-video" autoplay="" muted="" loop="" playsinline="" controls="" poster="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjYwMCIgdmlld0JveD0iMCAwIDQwMCA2MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjMDAwMDAwIi8+Cjx0ZXh0IHg9IjIwMCIgeT0iMzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iSW50ZXIiIGZvbnQtc2l6ZT0iMTgiPk1FREktQ09OTkVDVCBWaWRlbzwvdGV4dD4KPC9zdmc+">
+							<source src="https://www.practostatic.com/web-assets/home/assets/videos/consult.099446892618434cc8a038d7844c4380.webm" type="video/webm">
+							<source src="https://www.practostatic.com/web-assets/home/assets/videos/consult.099446892618434cc8a038d7844c4380.webm" type="video/mp4">
+							Your browser does not support the video tag.
+						</video>
+						<div class="video-overlay">
+							<div class="play-button" onclick="toggleVideo()">
+								<div class="play-icon">▶️</div>
+							</div>
+							<div class="video-title">MEDI-CONNECT Consultation</div>
+							<div class="video-subtitle">Professional TeleHealth Services</div>
+						</div>
+					</div>
+					<div class="video-features">
+						<div class="feature-highlight">
+							<div class="feature-icon">📹</div>
+							<div class="feature-text">
+								<h4>Video Consultations</h4>
+								<p>Face-to-face consultations with doctors</p>
+							</div>
+						</div>
+						<div class="feature-highlight">
+							<div class="feature-icon">💬</div>
+							<div class="feature-text">
+								<h4>Chat Support</h4>
+								<p>Text-based consultations available 24/7</p>
+							</div>
+						</div>
+						<div class="feature-highlight">
+							<div class="feature-icon">📱</div>
+							<div class="feature-text">
+								<h4>Mobile App</h4>
+								<p>Download our app for better experience</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Consultation Promotion -->
+				<div class="consultation-promo">
+					<h2 class="promo-title">Skip the waiting room. Consult with a doctor</h2>
+					<div class="promo-features">
+						
+						
+							
+							
+						</div>
+						<div class="feature-item">
+							<div class="checkmark">✓</div>
+							<span>Verified doctors respond in 5 minutes</span>
+						</div>
+						<div class="feature-item">
+							<div class="checkmark">✓</div>
+							<span>100% Private and confidential</span>
+						</div>
+					</div>
+					<button class="consult-btn">Consult now</button>
+					<div class="online-doctors">
+						<div class="online-dot"></div>
+						<span>92443 doctors online</span>
+					</div>
+					<div class="testimonial">
+						<div class="rating">★★★★☆</div>
+						<div class="testimonial-text">"Good initiative. The doctors are responsive and provide you a brief consultation"</div>
+						<div class="testimonial-author">
+							<div class="author-avatar">👤</div>
+							<span>Aaron Moitra</span>
+						</div>
+						<div class="testimonial-nav">
+							<div class="nav-arrow">←</div>
+							<div class="nav-arrow">→</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		
+	</section>
+
+	<main class="container">
+		<section class="grid kpis">
+			<div class="card kpi" data-aos="fade-up" data-aos-delay="100">
+				<div class="kpi-icon">🦠</div>
+				<div class="kpi-label">Active Cases</div>
+				<div id="kpiCases" class="kpi-value">—</div>
+				<div id="kpiCasesDelta" class="kpi-delta">—</div>
+				<div class="kpi-trend"></div>
+			</div>
+			<div class="card kpi" data-aos="fade-up" data-aos-delay="200">
+				<div class="kpi-icon">💉</div>
+				<div class="kpi-label">Vaccination Coverage</div>
+				<div id="kpiVax" class="kpi-value">—</div>
+				<div id="kpiVaxDelta" class="kpi-delta">—</div>
+				<div class="kpi-trend"></div>
+			</div>
+			<div class="card kpi" data-aos="fade-up" data-aos-delay="300">
+				<div class="kpi-icon">📞</div>
+				<div class="kpi-label">Tele-Consults (7d)</div>
+				<div id="kpiConsults" class="kpi-value">—</div>
+				<div id="kpiConsultsDelta" class="kpi-delta">—</div>
+				<div class="kpi-trend"></div>
+			</div>
+			<div class="card kpi" data-aos="fade-up" data-aos-delay="400">
+				<div class="kpi-icon">🚨</div>
+				<div class="kpi-label">High-Risk Alerts</div>
+				<div id="kpiAlerts" class="kpi-value">—</div>
+				<div id="kpiAlertsDelta" class="kpi-delta">—</div>
+				<div class="kpi-trend"></div>
+			</div>
+		</section>
+
+		<section class="grid charts">
+			<div class="card" data-aos="fade-right" data-aos-delay="100">
+				<div class="card-header">
+					<div class="card-title">📈 Disease Trends</div>
+					<button class="card-action" title="View Details">👁️</button>
+				</div>
+				<canvas id="trendChart" height="140"></canvas>
+			</div>
+			<div class="card" data-aos="fade-up" data-aos-delay="200">
+				<div class="card-header">
+					<div class="card-title">📊 Top Conditions</div>
+					<button class="card-action" title="View Details">👁️</button>
+				</div>
+				<canvas id="barChart" height="140"></canvas>
+			</div>
+			<div class="card" data-aos="fade-left" data-aos-delay="300">
+				<div class="card-header">
+					<div class="card-title">💉 Vaccination Progress</div>
+					<button class="card-action" title="View Details">👁️</button>
+				</div>
+				<canvas id="donutChart" height="140"></canvas>
+			</div>
+		</section>
+
+		<section class="grid map-and-table">
+			<div class="card map-card" data-aos="zoom-in" data-aos-delay="100">
+				<div class="card-header">
+					<div class="card-title">🗺️ Geospatial Incidence</div>
+					<button class="card-action" title="Fullscreen Map">⛶</button>
+				</div>
+				<div id="map" class="map"></div>
+			</div>
+			<div class="card table-card" data-aos="zoom-in" data-aos-delay="200">
+				<div class="card-header">
+					<div class="card-title">🚨 Recent Alerts</div>
+					<button class="card-action" title="Refresh Alerts">🔄</button>
+				</div>
+				<div class="table-container">
+					<table class="table" id="alertsTable">
+						<thead>
+							<tr>
+								<th>Time</th>
+								<th>Type</th>
+								<th>Region</th>
+								<th>Severity</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer" data-aos="fade-up">
+		<div class="footer-content">
+			<div class="footer-brand">
+				<div class="footer-logo">
+					<svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M24 4C24 4 20 8 20 12C20 16 22 18 24 20C26 18 28 16 28 12C28 8 24 4 24 4Z" fill="#14bef0" stroke="#14bef0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+						<path d="M24 28C24 28 20 32 20 36C20 40 22 42 24 44C26 42 28 40 28 36C28 32 24 28 24 28Z" fill="#14bef0" stroke="#14bef0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+						<path d="M4 24C4 24 8 20 12 20C16 20 18 22 20 24C18 26 16 28 12 28C8 28 4 24 4 24Z" fill="#14bef0" stroke="#14bef0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+						<path d="M44 24C44 24 40 20 36 20C32 20 30 22 28 24C30 26 32 28 36 28C40 28 44 24 44 24Z" fill="#14bef0" stroke="#14bef0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+						<circle cx="18" cy="18" r="3" fill="#ffffff"></circle>
+						<circle cx="30" cy="30" r="3" fill="#ffffff"></circle>
+					</svg>
+					<h3>MEDI-CONNECT</h3>
+				</div>
+				<p>Smart India Hackathon 2024 - Revolutionizing Community Healthcare</p>
+			</div>
+			<div class="footer-links">
+				<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#about">About</a>
+				<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#contact">Contact</a>
+				<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#privacy">Privacy</a>
+				<a href="file:///F:/New%20folder/telehealth-naba/apps/dashboard/index.html#terms">Terms</a>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>Data shown is mock for demonstration. Designed for low-bandwidth environments.</p>
+		</div>
+	</footer>
+
+	<script src="./MEDI-CONNECT — Community Health Dashboard2_files/aos.js.download"></script>
+	<script src="./MEDI-CONNECT — Community Health Dashboard2_files/chart.umd.min.js.download" integrity="sha256-1Qq1pXQ9+83D2+X6L8D8mKf7F7xjM9jGq0e+uCP6u9g=" crossorigin="anonymous"></script>
+	<script src="./MEDI-CONNECT — Community Health Dashboard2_files/leaflet.js.download" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+	<script src="./MEDI-CONNECT — Community Health Dashboard2_files/app.js"></script>
+
+
+
+
+</body></html>
